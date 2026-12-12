@@ -1,0 +1,46 @@
+/ {
+    chosen {
+        zephyr,code-partition = &slot0_partition;
+        nordic,nus-uart = &uart0;
+        zephyr,console = &uart0;
+        zephyr,shell-uart = &uart0;
+        zephyr,uart = &uart0;
+    };
+};
+
+// &zephyr_udc0 {
+//     cdc_acm_uart: cdc_acm_uart {
+//         compatible = "zephyr,cdc-acm-uart";
+//     };
+// };
+
+/delete-node/ &boot_partition;
+/delete-node/ &storage_partition;
+
+&flash0 {
+    partitions {
+        compatible = "fixed-partitions";
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+        boot_partition: partition@0 {
+            label = "mcuboot";
+            reg = <0x00000000 0x00018000>;
+        };
+
+        slot0_partition: partition@18000 {
+            label = "image-0";
+            reg = <0x00018000 0x0006A000>;
+        };
+
+        slot1_partition: partition@82000 {
+            label = "image-1";
+            reg = <0x00082000 0x0006A000>;
+        };
+
+        storage_partition: partition@f4000 {
+            label = "storage";
+            reg = <0x000F4000 0x0000C000>;
+        };
+    };
+};
